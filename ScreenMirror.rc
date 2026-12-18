@@ -1,0 +1,34 @@
+#include <windows.h>
+1 RT_MANIFEST "ScreenMirror.manifest"
+1 VERSIONINFO
+FILEVERSION 1,8,0,0
+PRODUCTVERSION 1,8,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "viylixia.lol"
+      VALUE "FileDescription", "qxndelle desktop"
+      VALUE "Comments", "Publisher branding: viylixia.lol. This metadata is not a digital signature."
+      VALUE "FileVersion", "1.8.0.0"
+      VALUE "InternalName", "qxndelle desktop"
+      VALUE "OriginalFilename", "qxndelle desktop.exe"
+      VALUE "ProductName", "qxndelle desktop"
+      VALUE "ProductVersion", "1.8.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
+
+101 ICON "app.ico"
+
+102 RCDATA "LICENSE.txt"

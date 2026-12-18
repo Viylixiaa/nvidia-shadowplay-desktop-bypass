@@ -1,0 +1,20 @@
+qxndelle desktop - Free-use / source-available licence
+Copyright (c) 2026 viylixia.lol. All rights reserved.
+
+You may download and use the official application free of charge, inspect
+its source code, and compile or modify it for your own private use.
+You may share links to the official project and its releases.
+
+Except as permitted by applicable law or the hosting platform's terms,
+you may not redistribute, sell, repackage, or publish copies or modified
+versions of the application or its source without prior written permission
+from the rights holder. This is not an open-source licence.
+
+Third-party artwork, trademarks and libraries remain subject to their own
+rights and terms. This licence does not grant rights to them.
+
+THE APPLICATION IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND.
+TO THE EXTENT PERMITTED BY LAW, THE RIGHTS HOLDER IS NOT LIABLE FOR
+DAMAGES ARISING FROM USE OF THE APPLICATION.
+
+Publisher branding is not a trusted digital signature or safety certification.
