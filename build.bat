@@ -1,9 +1,26 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-where gcc >nul 2>nul || (echo Install a 64-bit MinGW-w64 compiler and add it to PATH. & exit /b 1)
+where gcc >nul 2>nul || (echo Install x64 MinGW-w64 and add gcc to PATH. & exit /b 1)
 where windres >nul 2>nul || (echo Missing MinGW-w64 windres. & exit /b 1)
-windres ScreenMirror.rc -O coff -o ScreenMirror.res
+where cargo >nul 2>nul || (echo Install Rust and add cargo to PATH. & exit /b 1)
+call engine\build.bat
 if errorlevel 1 exit /b 1
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -static -mwindows ScreenMirror.c ScreenMirror.res -o "qxndelle desktop.exe" -ld3d11 -ldxgi -ld3dcompiler -ldxguid -luuid -lgdi32 -luser32 -lwinmm -lshell32 -ladvapi32 -s
+cd /d "%~dp0panel"
+set CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=gcc
+set RUSTFLAGS=-C target-feature=+crt-static
+cargo build --locked --release --target x86_64-pc-windows-gnu
 if errorlevel 1 exit /b 1
-echo Built qxndelle desktop.exe
+cd /d "%~dp0"
+if not exist dist mkdir dist
+copy /y "engine\qxndelle desktop.exe" "dist\qxndelle desktop.exe" >nul
+if errorlevel 1 exit /b 1
+copy /y "panel\target\x86_64-pc-windows-gnu\release\qxndelle-menu.exe" "dist\qxndelle menu.exe" >nul
+if errorlevel 1 exit /b 1
+copy /y README.txt dist\README.txt >nul
+copy /y LICENSE.txt dist\LICENSE.txt >nul
+copy /y auto-pause-games.txt dist\auto-pause-games.txt >nul
+xcopy /e /i /y licenses dist\licenses >nul
+xcopy /e /i /y packaging dist >nul
+if errorlevel 1 exit /b 1
+echo Built both Windows x64 apps in dist.

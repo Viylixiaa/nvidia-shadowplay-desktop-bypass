@@ -1,0 +1,10 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+echo Register Qxndelle Desktop for this Windows account.
+echo Windows 11 Developer Mode is required for this unsigned test package.
+echo Exit old copies first. Keep this folder in place.
+choice /m "Register and launch Qxndelle Desktop"
+if errorlevel 2 exit /b
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; if(Get-Process -Name 'qxndelle desktop','qxndelle menu' -ErrorAction SilentlyContinue){throw 'Exit Qxndelle from the tray first.'}; Add-AppxPackage -Register (Join-Path $PWD 'AppxManifest.xml'); $app=Get-AppxPackage -Name Qxndelle.Desktop.Direct; if(!$app){throw 'Package registration failed'}; try { $id=[Security.Principal.WindowsIdentity]::GetCurrent(); $name='Qxndelle Desktop - '+$id.User.Value; $task=Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue; if(!$task){ $settings=Get-ItemProperty 'HKCU:\Software\viylixia.lol\qxndelle desktop' -ErrorAction SilentlyContinue; $legacy=Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 'qxndelle desktop' -ErrorAction SilentlyContinue; $approved=Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' 'qxndelle desktop' -ErrorAction SilentlyContinue; $off=($settings.StartupConfigured272 -and !$legacy) -or ($approved -and $approved[0] -eq 3); $action=New-ScheduledTaskAction -Execute (Join-Path $env:SystemRoot 'explorer.exe') -Argument ('shell:AppsFolder\'+$app.PackageFamilyName+'!Desktop'); $trigger=New-ScheduledTaskTrigger -AtLogOn -User $id.Name; $principal=New-ScheduledTaskPrincipal -UserId $id.Name -LogonType Interactive -RunLevel Limited; $config=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Disable:$off; Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Settings $config -Principal $principal -Description 'Launch registered Qxndelle Desktop at sign-in without a configured delay.' | Out-Null } } catch { Write-Warning $_ }; Start-Process explorer.exe ('shell:AppsFolder\'+$app.PackageFamilyName+'!Desktop')"
+if errorlevel 1 pause

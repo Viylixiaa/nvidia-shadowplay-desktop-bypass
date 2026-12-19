@@ -1,0 +1,30 @@
+# qxndelle desktop: local automatic pause candidates
+# Steam and Epic discovery works automatically. These are optional exact names.
+# Prefix a name with ! to exclude it from both discovery and manual matches.
+# This is not a verified list of ShadowPlay support. If direct game
+# recording does not work, remove that game or use Resume anyway.
+# Save, then select Reload auto-pause games from the renderer tray.
+# Generic launchers, browsers and javaw.exe are intentionally excluded.
+!RobloxPlayerBeta.exe
+!RobloxPlayer.exe
+FortniteClient-Win64-Shipping.exe
+cs2.exe
+VALORANT-Win64-Shipping.exe
+r5apex.exe
+Overwatch.exe
+RocketLeague.exe
+Minecraft.Windows.exe
+GTA5.exe
+GTA5_Enhanced.exe
+RainbowSix.exe
+RainbowSix_DX11.exe
+Cyberpunk2077.exe
+eldenring.exe
+dota2.exe
+League of Legends.exe
+Destiny2.exe
+Warframe.x64.exe
+helldivers2.exe
+Marvel-Win64-Shipping.exe
+TheFinals.exe
+FallGuys_client_game.exe

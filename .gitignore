@@ -1,5 +1,5 @@
-*.exe
-*.res
-*.o
-*.obj
-*.pdb
+/dist/
+/panel/target/
+/engine/*.exe
+/engine/*.res
+/engine/*.o

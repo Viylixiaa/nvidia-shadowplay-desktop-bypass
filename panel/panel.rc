@@ -1,0 +1,30 @@
+#include <windows.h>
+1 RT_MANIFEST "panel.manifest"
+101 ICON "../engine/app.ico"
+1 VERSIONINFO
+FILEVERSION 2,8,1,0
+PRODUCTVERSION 2,8,1,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "CompanyName", "viylixia.lol"
+   VALUE "FileDescription", "qxndelle desktop control panel"
+   VALUE "FileVersion", "2.8.1.0"
+   VALUE "InternalName", "qxndelle-menu"
+   VALUE "OriginalFilename", "qxndelle menu.exe"
+   VALUE "ProductName", "qxndelle desktop"
+   VALUE "ProductVersion", "2.8.1.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
