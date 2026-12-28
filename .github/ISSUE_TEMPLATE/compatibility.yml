@@ -1,0 +1,51 @@
+name: ShadowPlay compatibility report
+description: Share a working setup or a capture problem on your laptop.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Try the [ten-second recording test](https://github.com/Viylixiaa/nvidia-shadowplay-desktop-bypass#getting-started) if you can. This report is public. Leave out personal files, serial numbers, account names and private recordings.
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened when you played back the clip?
+      options:
+        - Desktop recorded correctly
+        - ShadowPlay could not start recording
+        - Black or frozen video
+        - Wrong display or repeated image
+        - Choppy video
+        - Other result or unable to launch
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Qxndelle version and launch method
+      placeholder: "Example: v2.8.1, portable"
+    validations:
+      required: true
+  - type: dropdown
+    id: displays
+    attributes:
+      label: Display setup
+      options:
+        - Laptop screen only
+        - Laptop screen and external display in Extend mode
+        - External display only
+        - Duplicate displays
+        - Other or unsure
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Graphics hardware and software
+      description: Include your GPU models, NVIDIA driver version and Windows version if known.
+      placeholder: "Example: Intel Iris Xe, RTX 3060 Laptop GPU, Windows 11"
+  - type: textarea
+    id: observations
+    attributes:
+      label: What did you try?
+      description: Which screen did you want to record? Did Detect NVIDIA or Restore preview make a difference? Include any steps that helped.
